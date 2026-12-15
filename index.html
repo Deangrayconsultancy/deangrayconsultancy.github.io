@@ -3,20 +3,158 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dean Gray Consultancy</title>
-  <meta name="description" content="Business apps built on Power Apps and Supabase.">
+  <title>Dean Gray Consultancy · Business apps</title>
+  <meta name="description" content="Business apps that replace spreadsheets, paper forms and messy processes. Power Apps, Supabase and React.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; color: #1f2428; background: #f4f6f7; line-height: 1.6; }
-    main { max-width: 640px; margin: 0 auto; padding: 72px 24px; }
-    h1 { font-size: 2rem; margin: 0 0 8px; }
-    .lead { font-size: 1.15rem; color: #55606a; margin: 0 0 40px; }
-    h2 { font-size: 1.1rem; margin: 40px 0 8px; }
-    ul { padding-left: 20px; }
-    a.button { display: inline-block; margin-top: 16px; padding: 10px 18px; background: #0b7f7a; color: #fff; border-radius: 8px; text-decoration: none; }
-    footer { margin-top: 64px; font-size: 0.85rem; color: #8a949c; }
+    :root {
+      --ink: #16202a;
+      --muted: #5b6670;
+      --line: #e3e8ec;
+      --bg: #ffffff;
+      --soft: #f3f6f7;
+      --brand: #08b6af;
+      --brand-deep: #0a7d78;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Instrument Sans", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    header { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+    .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--brand); display: grid; place-items: center; }
+    nav a { margin-left: 24px; text-decoration: none; color: var(--muted); font-size: .95rem; }
+    nav a:hover { color: var(--ink); }
+
+    .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding: 64px 0 96px; }
+    h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 20px; }
+    .lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 32px; max-width: 34ch; }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--brand-deep); color: #fff; text-decoration: none; font-weight: 500; }
+    .btn:hover { background: #086b67; }
+    .btn-ghost { background: none; color: var(--ink); padding-left: 8px; }
+    .btn-ghost:hover { background: none; text-decoration: underline; }
+
+    /* The before/after: a spreadsheet row becoming an app list */
+    .demo { position: relative; }
+    .sheet, .app { border: 1px solid var(--line); border-radius: 14px; background: #fff; font-size: .85rem; }
+    .sheet { padding: 14px; color: #8a949c; font-family: ui-monospace, Menlo, monospace; transform: rotate(-3deg); width: 78%; background: var(--soft); }
+    .sheet div { display: grid; grid-template-columns: 1.4fr 1fr .8fr; gap: 8px; padding: 6px 0; border-bottom: 1px dashed #d5dbe0; white-space: nowrap; overflow: hidden; }
+    .sheet div:last-child { border: 0; }
+    .app { position: relative; margin: -48px 0 0 22%; padding: 8px 0; box-shadow: 0 20px 50px -20px rgba(22,32,42,.25); }
+    .row { display: flex; align-items: center; gap: 12px; padding: 11px 18px; border-bottom: 1px solid var(--line); }
+    .row:last-child { border: 0; }
+    .row b { font-weight: 500; flex: 1; color: var(--ink); }
+    .row span { color: var(--muted); }
+    .pill { font-size: .75rem; padding: 3px 10px; border-radius: 999px; font-weight: 500; }
+    .ok { background: #e3f6ee; color: #11734b; }
+    .wait { background: #fdf1dc; color: #8a5a07; }
+    .new { background: #e5f0fb; color: #1d5fa3; }
+
+    section { padding: 88px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 1.9rem; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 12px; }
+    .intro { color: var(--muted); max-width: 52ch; margin: 0 0 40px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.1rem; font-weight: 600; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
+    .steps li { counter-increment: s; padding-top: 18px; border-top: 2px solid var(--brand); }
+    .steps li::before { content: counter(s); font-weight: 600; color: var(--brand-deep); }
+    .steps h3 { margin: 6px 0 6px; font-size: 1.1rem; font-weight: 600; }
+    .steps p { margin: 0; color: var(--muted); }
+
+    .contact { background: var(--ink); color: #fff; border-radius: 20px; padding: 56px; display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+    .contact h2 { color: #fff; }
+    .contact p { color: #b7c1c9; margin: 0; max-width: 44ch; }
+    .contact .btn { background: var(--brand); color: var(--ink); white-space: nowrap; }
+    .contact .btn:hover { background: #2cc8c1; }
+
+    footer { padding: 40px 0; color: #8a949c; font-size: .9rem; }
+
+    @media (max-width: 820px) {
+      .hero, .grid, .steps { grid-template-columns: 1fr; }
+      .hero { padding: 32px 0 64px; gap: 48px; }
+      nav { display: none; }
+      .contact { flex-direction: column; align-items: flex-start; padding: 36px; }
+      section { padding: 64px 0; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Dean Gray Consultancy</h1>
-    <p
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#">
+        <span class="mark"><svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 21l7-11 7 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Dean Gray Consultancy
+      </a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div>
+        <h1>Your spreadsheet, turned into a proper app.</h1>
+        <p class="lead">I build business apps that replace spreadsheets, paper forms and messy processes, so your team works from one clean system.</p>
+        <a class="btn" href="#contact">Start a conversation</a>
+        <a class="btn btn-ghost" href="#how">How it works</a>
+      </div>
+      <div class="demo" aria-hidden="true">
+        <div class="sheet">
+          <div><span>Job_FINAL_v3</span><span>status??</span><span>see email</span></div>
+          <div><span>Inspection 14</span><span>done (I think)</span><span>Sam</span></div>
+          <div><span>Order - Lee</span><span>waiting</span><span>#REF!</span></div>
+          <div><span>Copy of Copy</span><span></span><span></span></div>
+        </div>
+        <div class="app">
+          <div class="row"><b>Inspection 14</b><span>Sam</span><span class="pill ok">Approved</span></div>
+          <div class="row"><b>Order: Lee Builders</b><span>Due Fri</span><span class="pill wait">Waiting</span></div>
+          <div class="row"><b>Site check, Unit 4</b><span>Today</span><span class="pill new">In progress</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>What I build</h2>
+      <p class="intro">Practical tools for small and growing teams: the kind of app you open every morning.</p>
+      <div class="grid">
+        <div class="card"><h3>Power Apps</h3><p>Model-driven and canvas apps on Dataverse, for teams already on Microsoft 365.</p></div>
+        <div class="card"><h3>Custom web apps</h3><p>Fast, secure apps on Supabase and React that work on any device, including as a phone app.</p></div>
+        <div class="card"><h3>Moving off spreadsheets</h3><p>Your existing data cleaned up and brought across, so nothing is lost on day one.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="intro">Clear steps, and you own everything at the end.</p>
+      <ol class="steps">
+        <li><h3>Scope</h3><p>We map how the work happens today and agree what the first version does.</p></li>
+        <li><h3>Build</h3><p>You see working screens early and often, with your real data, not slides.</p></li>
+        <li><h3>Hand over</h3><p>Accounts, code and data are yours, with simple docs your team can follow.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap" id="contact">
+    <div class="contact">
+      <div>
+        <h2>Got a process that's held together with spreadsheets?</h2>
+        <p>Tell me what you're trying to fix and I'll tell you how I'd approach it.</p>
+      </div>
+      <a class="btn" href="mailto:you@example.com">Email me</a>
+    </div>
+    <footer>© 2026 Dean Gray Consultancy</footer>
+  </div>
+</body>
+</html>
